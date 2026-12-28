@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CampusConnect student management system — interactive fictional academic demonstration.">
+<title>CampusConnect | Student Workspace</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <a class="brand" href="#dashboard"><span class="logo" aria-hidden="true">C</span><span>Campus<span class="brand-accent">Connect</span><small>Student workspace</small></span></a>
+  <nav id="nav" aria-label="Campus modules"></nav>
+  <div class="side-bottom">
+    <div class="identity"><div class="avatar small" aria-hidden="true">DS</div><div><strong>Demo Student</strong><small>Artificial Intelligence · Sem 3</small></div></div>
+    <button id="reset" class="reset">Reset sample records</button>
+  </div>
+</aside>
+<main class="main" id="main">
+  <div class="topbar"><span>Student workspace</span><span class="demo-pill"><i></i> Fictional demo</span></div>
+  <div class="notice" id="storage-note">Academic demonstration · Use fictional data only. Records stay in this browser; not connected to any university.</div>
+  <section id="view" aria-live="off"></section>
+  <footer>CampusConnect · Academic project · No real university services</footer>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="editor" aria-labelledby="dialog-title"><form id="edit-form"><div class="dialog-top"><h2 id="dialog-title"></h2><button class="icon-btn" type="button" id="close-dialog" aria-label="Close dialog">×</button></div><div id="form-content"></div><p id="form-error" role="alert"></p><div class="dialog-actions"><button type="button" id="cancel-dialog" class="secondary">Cancel</button><button id="submit-dialog" type="submit">Save</button></div></form></dialog>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
