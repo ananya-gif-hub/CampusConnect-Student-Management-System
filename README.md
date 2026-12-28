@@ -120,7 +120,7 @@ CampusConnect/
 - Examinations can be scheduled, edited and deleted. Marks are checked against the maximum; demonstration grades and percentages are calculated.
 - Announcements can be added, edited, deleted, marked important and marked read/unread.
 - Browser local storage serializes the demo dataset as JSON, validates restored data and allows records to survive page refreshes. Reset restores the original sample dataset. If storage is unavailable the app displays a warning.
-- The responsive interface uses navy, emerald, blue, violet and amber colours with dashboard cards, attendance bars and accessible native forms.
+- The responsive interface uses deep plum, lavender, dusty rose, terracotta, muted gold and warm cream colours with dashboard cards, attendance bars and accessible native forms.
 
 The web version uses the same original sample course concepts and grading thresholds. Exam and notice dates are generated relative to the starting date to keep examples useful. No account system or backend is needed; local storage is not secure storage, does not sync between devices, and can be cleared by the browser. No real student data should be entered.
 
