@@ -2,9 +2,24 @@
 
 A desktop student-management application built with **C++**, **Qt Widgets**, and **CMake**. CampusConnect brings common academic tasks into one interface, with local JSON storage so records remain available after restarting the application.
 
-> **Project status:** Academic demonstration project. The application is designed for local use; it is not connected to SRM University systems.
+> **Project status:** Academic demonstration project. Neither version is connected to SRM University systems.
 
-## Features
+## Two versions of CampusConnect
+
+| Version | Technology | Access |
+| --- | --- | --- |
+| **PC desktop application** | C++, Qt Widgets, CMake | Original semester project, built and run using Qt Creator. |
+| **Web browser application** | HTML, CSS, JavaScript (ES modules) | AI-assisted interactive adaptation for public portfolio demonstration. Runs in a browser with no installation. |
+
+The original C++ code, Qt UI, CMake setup and screenshots are preserved. The web adaptation has separate source files and replicates the main academic features using a different interface and implementation.
+
+## Live web demo
+
+Deployment pending. A verified public link will be added after deployment.
+
+**Fictional data only.** Do not enter actual student information, login credentials, marks, or university records. The website is not an actual student portal.
+
+## Desktop features
 
 | Module | Capabilities |
 | --- | --- |
@@ -20,21 +35,21 @@ A desktop student-management application built with **C++**, **Qt Widgets**, and
 
 ## Screenshots
 
-Add screenshots to the `screenshots/` folder using the filenames below. Until you add the images, these links are placeholders.
+Original desktop application screenshots from the repository.
 
 | Dashboard | Attendance |
 | --- | --- |
-| ![Dashboard screenshot — to be added](screenshots/dashboard.png) | ![Attendance screenshot — to be added](screenshots/attendance.png) |
+| ![Dashboard screenshot](screenshots/dashboard.png) | ![Attendance screenshot](screenshots/attendance.png) |
 
 | Timetable | Examinations |
 | --- | --- |
-| ![Timetable screenshot — to be added](screenshots/timetable.png) | ![Examinations screenshot — to be added](screenshots/examinations.png) |
+| ![Timetable screenshot](screenshots/timetable.png) | ![Examinations screenshot](screenshots/examinations.png) |
 
 | Courses | Announcements |
 | --- | --- |
-| ![Courses screenshot — to be added](screenshots/courses.png) | ![Announcements screenshot — to be added](screenshots/announcements.png) |
+| ![Courses screenshot](screenshots/courses.png) | ![Announcements screenshot](screenshots/announcements.png) |
 
-## Technology Stack
+## Desktop technology stack
 
 - **Language:** C++
 - **GUI:** Qt Widgets (Qt 6)
@@ -88,10 +103,57 @@ CampusConnect/
 ├── mainwindow.cpp       # UI and application logic
 ├── mainwindow.ui        # Qt Designer form
 ├── student.h            # Student-related declarations
-├── screenshots/         # Screenshots (add later)
+├── screenshots/         # Original desktop screenshots
+├── web/                 # Separate HTML/CSS/JavaScript browser demo
+├── tests/               # Web model tests
 ├── .gitignore           # Local and generated files excluded from Git
 └── README.md            # Project documentation
 ```
+
+## Web version features and working
+
+- Dashboard displays weighted attendance, registered courses and credits, upcoming exams, unread notices and recent activity.
+- Fixed fictional profile preserves the desktop example concept without requiring login.
+- Attendance tracks present and absent classes and calculates the number of classes needed to reach or maintain the demonstration 75% threshold.
+- Courses can be added, searched and removed. Removing a course also removes its attendance, timetable slots and exams.
+- Timetable supports adding, editing, deleting and filtering classes. Overlapping same-day classes are rejected; back-to-back classes are allowed.
+- Examinations can be scheduled, edited and deleted. Marks are checked against the maximum; demonstration grades and percentages are calculated.
+- Announcements can be added, edited, deleted, marked important and marked read/unread.
+- Browser local storage serializes the demo dataset as JSON, validates restored data and allows records to survive page refreshes. Reset restores the original sample dataset. If storage is unavailable the app displays a warning.
+- The responsive interface uses navy, emerald, blue, violet and amber colours with dashboard cards, attendance bars and accessible native forms.
+
+The web version uses the same original sample course concepts and grading thresholds. Exam and notice dates are generated relative to the starting date to keep examples useful. No account system or backend is needed; local storage is not secure storage, does not sync between devices, and can be cleared by the browser. No real student data should be entered.
+
+## Web technologies and deployment tools
+
+| Tool | Role |
+| --- | --- |
+| HTML5 / CSS3 | Responsive interface and visual styling |
+| JavaScript ES modules | Interactive UI and independent simulation model |
+| localStorage / JSON | Browser-local demonstration persistence |
+| GitHub | Source control |
+| Vercel (planned) | Static website hosting |
+| Node.js built-in test runner | Model validation tests |
+
+## Run the web version locally
+
+From the repository root with Python 3 installed:
+
+```bash
+python -m http.server 8000 --directory web
+```
+
+Open http://localhost:8000 in a web browser. No third-party runtime dependencies are needed. Run the logic tests with Node.js:
+
+```bash
+node --test tests/model.test.mjs
+```
+
+All 11 local model tests passed, including attendance, duplicate courses, cascading deletion, timetable clashes, grades, announcement updates, persistence and corrupt-data handling. JavaScript syntax and deployment JSON validation passed. Local browser UI testing could not run because the browser executable was unavailable. Live UI verification is pending; the original C++ desktop app was not rebuilt or changed.
+
+## Deploy the web version to Vercel
+
+Import this repository into Vercel, select branch `main` and set **Root Directory** to `web`. Choose **Other** as the framework preset. No build command or install command is necessary, and the output directory is `.` (the selected root). The included `web/vercel.json` configures static hosting and security headers. No API keys, environment variables, database or payment plan upgrade are required for the demo.
 
 ## Limitations and Future Improvements
 
