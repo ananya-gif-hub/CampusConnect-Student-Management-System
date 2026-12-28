@@ -15,7 +15,7 @@ The original C++ code, Qt UI, CMake setup and screenshots are preserved. The web
 
 ## Live web demo
 
-Deployment pending. A verified public link will be added after deployment.
+[Open the live CampusConnect web demo](https://campusconnect-student-management-sy-sigma.vercel.app/)
 
 **Fictional data only.** Do not enter actual student information, login credentials, marks, or university records. The website is not an actual student portal.
 
@@ -132,7 +132,7 @@ The web version uses the same original sample course concepts and grading thresh
 | JavaScript ES modules | Interactive UI and independent simulation model |
 | localStorage / JSON | Browser-local demonstration persistence |
 | GitHub | Source control |
-| Vercel (planned) | Static website hosting |
+| Vercel | Static website hosting |
 | Node.js built-in test runner | Model validation tests |
 
 ## Run the web version locally
@@ -149,7 +149,18 @@ Open http://localhost:8000 in a web browser. No third-party runtime dependencies
 node --test tests/model.test.mjs
 ```
 
-All 11 local model tests passed, including attendance, duplicate courses, cascading deletion, timetable clashes, grades, announcement updates, persistence and corrupt-data handling. JavaScript syntax and deployment JSON validation passed. Local browser UI testing could not run because the browser executable was unavailable. Live UI verification is pending; the original C++ desktop app was not rebuilt or changed.
+All 11 local model tests passed, including attendance, duplicate courses, cascading deletion, timetable clashes, grades, announcement updates, persistence and corrupt-data handling. JavaScript syntax and deployment JSON validation passed. The local browser executable was unavailable, but the deployed web app was verified in a real browser. The original C++ desktop app was not rebuilt or changed.
+
+### Live verification
+
+- Confirmed the corrected production homepage loads and the dashboard styling renders.
+- Marked a fictional class present: Application Programming changed from 28/40 to 29/41 (70.7%), and the change survived refresh.
+- Added a fictional course, confirmed the credits total and searched for the new course.
+- Confirmed overlapping timetable entries are rejected and a valid back-to-back class is accepted.
+- Entered fictional marks of 45/50 and verified the 90% demonstration grade O.
+- Marked an announcement read and verified its changed status.
+- Reset the test browser to the original sample records: 82.8% overall attendance, five courses and 17 credits.
+- Not every edit/delete workflow, mobile viewport or desktop GUI interaction was independently tested.
 
 ## Deploy the web version to Vercel
 
