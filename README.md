@@ -153,7 +153,7 @@ All 11 local model tests passed, including attendance, duplicate courses, cascad
 
 ## Deploy the web version to Vercel
 
-Import this repository into Vercel, select branch `main` and set **Root Directory** to `web`. Choose **Other** as the framework preset. No build command or install command is necessary, and the output directory is `.` (the selected root). The included `web/vercel.json` configures static hosting and security headers. No API keys, environment variables, database or payment plan upgrade are required for the demo.
+Import this repository into Vercel, select branch `main` and set **Root Directory** to `web`. Choose **Other** as the framework preset. No build command or install command is necessary, and the output directory is `.` (the selected root). The included `web/vercel.json` configures static hosting and security headers. If the Vercel project instead uses the repository root (`./`), the root-level `vercel.json` directs Vercel to publish only the `web` folder, so the site is available at the domain root in either configuration. No API keys, environment variables, database or payment plan upgrade are required for the demo.
 
 ## Limitations and Future Improvements
 
