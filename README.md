@@ -17,8 +17,6 @@ The original C++ code, Qt UI, CMake setup and screenshots are preserved. The web
 
 [Open the live CampusConnect web demo](https://campusconnect-student-management-sy-sigma.vercel.app/)
 
-**Fictional data only.** Do not enter actual student information, login credentials, marks, or university records. The website is not an actual student portal.
-
 ## Desktop features
 
 | Module | Capabilities |
@@ -170,9 +168,6 @@ Import this repository into Vercel, select branch `main` and set **Root Director
 
 - Local demonstration login only; no production-ready authentication
 - No cloud sync or multi-user backend
-- Grade thresholds are demonstration rules, **not official SRM University grade or CGPA calculations**
+- Grade thresholds are demonstration rules, 
 - Future improvements could include role-based access, secure login, a database backend, and exportable reports
 
-## License
-
-No license has been selected yet. All rights are reserved unless a license is added.
